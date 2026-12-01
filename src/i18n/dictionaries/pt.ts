@@ -226,6 +226,7 @@ export interface Dictionary {
       securityFootnote: string;
       feedbackSuccess: string;
       feedbackErrorDefault: string;
+      feedbackBotBlocked: string;
       directWhatsappPrefix: string;
       directWhatsappWithName: string;
       formWhatsappGreeting: string;
@@ -725,6 +726,8 @@ export const pt: Dictionary = {
       feedbackSuccess:
         "Mensagem enviada com sucesso! Entrarei em contato em até 24 horas.",
       feedbackErrorDefault: "Erro ao enviar. Por favor, tente via WhatsApp.",
+      feedbackBotBlocked:
+        "Verificação de segurança recusada. Por favor, recarregue a página ou entre em contato via WhatsApp.",
       directWhatsappPrefix:
         "Olá Bruno! Vim pelo site da tamagolabs e gostaria de conversar sobre um projeto de software.",
       directWhatsappWithName:

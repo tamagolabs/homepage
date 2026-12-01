@@ -57,10 +57,30 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const rawForm = new FormData(e.currentTarget);
+    const botcheck = rawForm.get("botcheck") !== null;
     setStatus("loading");
     setFeedbackMessage("");
 
     try {
+      const verifyRes = await fetch("/api/contact/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ botcheck }),
+      });
+
+      if (verifyRes.status === 403) {
+        throw new Error(dict.contact.form.feedbackBotBlocked);
+      }
+
+      const verifyResult = (await verifyRes.json().catch(() => null)) as {
+        ok?: boolean;
+      } | null;
+
+      if (!verifyRes.ok || !verifyResult?.ok) {
+        throw new Error(dict.contact.form.feedbackErrorDefault);
+      }
+
       const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
 
       const payload = new FormData();

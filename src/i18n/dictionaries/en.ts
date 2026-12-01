@@ -472,6 +472,8 @@ export const en: Dictionary = {
         "Message sent successfully! I will get back to you within 24 hours.",
       feedbackErrorDefault:
         "Error sending message. Please reach out via WhatsApp.",
+      feedbackBotBlocked:
+        "Security verification failed. Please reload the page or reach out via WhatsApp.",
       directWhatsappPrefix:
         "Hello Bruno! I came from the tamagolabs website and would like to talk about a software project.",
       directWhatsappWithName:
