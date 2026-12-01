@@ -75,16 +75,15 @@ export function Contact() {
 
       const verifyResult = (await verifyRes.json().catch(() => null)) as {
         ok?: boolean;
+        accessKey?: string;
       } | null;
 
-      if (!verifyRes.ok || !verifyResult?.ok) {
+      if (!verifyRes.ok || !verifyResult?.ok || !verifyResult.accessKey) {
         throw new Error(dict.contact.form.feedbackErrorDefault);
       }
 
-      const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
-
       const payload = new FormData();
-      payload.append("access_key", web3Key);
+      payload.append("access_key", verifyResult.accessKey);
       payload.append("name", formData.name.trim());
       payload.append("email", formData.email.trim());
       payload.append("projectType", formData.projectType);

@@ -37,9 +37,9 @@ Em japonês, **Tamago (卵)** significa *ovo*. Para nós, representa a **incuba�
   - `sitemap.xml` dinâmico e `robots.txt` otimizados para indexação prioritária.
   - Cartão OpenGraph e Twitter Card dinâmicos (1200x630).
   - PWA Web App Manifest e favicons em múltiplas resoluções com o mascote oficial.
-- 📬 **Formulário de Contato de Alta Conversão & Custo Zero:**
-  - **Submissão Direta com `FormData`:** Envio client-side direto para o **Web3Forms** (100% gratuito, sem backend intermediário).
-  - **Proteção Anti-Spam Honeypot Invisível (`botcheck`):** Filtra robôs e spammers automaticamente sem exigir CAPTCHAs visuais (zero fricção para o cliente).
+- 📬 **Formulário de Contato de Alta Conversão & Proteção Anti-Bot:**
+  - **Verificação Server-Side com Vercel BotID + Honeypot (`botcheck`):** Antes de liberar a chave de envio em `/api/contact/verify`, o servidor valida a requisição com `checkBotId()` e bloqueia automações sem CAPTCHAs visuais (zero fricção para o cliente).
+  - **Submissão Direta com `FormData`:** Após a verificação, o envio segue direto para o **Web3Forms** mantendo compatibilidade com o plano gratuito.
   - **Envio Opcional via WhatsApp:** Botão que formata todo o briefing preenchido e abre diretamente no aplicativo do WhatsApp com 1 clique.
   - **Acesso Rápido:** Cópia de e-mail em 1 clique com feedback tátil e link direto para agendamento de reuniões no calendário.
 - 🎨 **Design System Moderno & Minimalista:**
@@ -147,11 +147,12 @@ bun install
 ### 3. Configurar as variáveis de ambiente
 Crie um arquivo `.env` na raiz com base no `.env.example`:
 ```env
-# Chave pública gratuita do Web3Forms (gere em https://web3forms.com)
-NEXT_PUBLIC_WEB3FORMS_KEY=sua-chave-aqui
+# Chave do Web3Forms (server-only, entregue apenas após verificação do Vercel BotID)
+# Gere em https://web3forms.com
+WEB3FORMS_KEY=sua-chave-aqui
 
 # URL pública do site
-NEXT_PUBLIC_SITE_URL=https://tamagolabs.com.br
+NEXT_PUBLIC_SITE_URL=https://www.tamagolabs.com.br
 ```
 
 ### 4. Iniciar o servidor de desenvolvimento
@@ -178,7 +179,7 @@ Abra [http://localhost:3000](http://localhost:3000) no seu navegador para ver o 
 
 Por ser uma aplicação **100% estática (`○ Static`)**, este projeto pode ser hospedado com custo zero e performance máxima em:
 
-- **[Vercel](https://vercel.com/):** Basta conectar o repositório e adicionar a variável `NEXT_PUBLIC_WEB3FORMS_KEY`.
+- **[Vercel](https://vercel.com/):** Basta conectar o repositório e adicionar a variável `WEB3FORMS_KEY`.
 - **[Cloudflare Pages](https://pages.cloudflare.com/):** Build command: `bun run build` / Output directory: `.next`.
 - **[Netlify](https://www.netlify.com/):** Compatível diretamente com o plugin Next.js.
 - **AWS S3 + CloudFront / GitHub Pages / VPS.**

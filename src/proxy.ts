@@ -14,6 +14,8 @@ export function proxy(request: NextRequest) {
   // Skip internal next paths, api routes, static assets
   if (
     pathname.startsWith("/_next") ||
+    pathname.startsWith("/_vercel") ||
+    pathname.startsWith("/149e9513-01fa-4fb0-aad4-566afd725d1b") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/images") ||
     pathname === "/favicon.ico" ||
@@ -66,6 +68,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|images|favicon.ico|icon.png|apple-icon.png|opengraph-image|robots.txt|sitemap.xml|manifest.webmanifest).*)",
+    "/((?!api|_next/static|_next/image|_vercel|149e9513-01fa-4fb0-aad4-566afd725d1b|images|favicon.ico|icon.png|apple-icon.png|opengraph-image|robots.txt|sitemap.xml|manifest.webmanifest).*)",
   ],
 };
